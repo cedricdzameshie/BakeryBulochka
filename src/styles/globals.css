@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bb-cream: #fff7ed;
+    --bb-cocoa: #1f1a17;
+  }
+
+  body {
+    background: var(--bb-cream);
+    color: var(--bb-cocoa);
+    font-family: Inter, system-ui, sans-serif;
+  }
+}
