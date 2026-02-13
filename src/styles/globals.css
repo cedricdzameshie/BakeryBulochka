@@ -1,16 +1,105 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   :root {
     --bb-cream: #fff7ed;
     --bb-cocoa: #1f1a17;
+
+    /* accents */
+    --bb-jam: #b3263a;
+    --bb-gold: #e7b85f;
+
+    /* UI tokens */
+    --bb-mute: rgba(31, 26, 23, 0.68);
+    --bb-border: rgba(31, 26, 23, 0.18);
+  }
+
+  html,
+  body {
+    height: 100%;
   }
 
   body {
-    background: var(--bb-cream);
+    margin: 0;
     color: var(--bb-cocoa);
     font-family: Inter, system-ui, sans-serif;
+
+    /* IMPORTANT: solid base so nothing shows through */
+    background-color: var(--bb-cream);
+
+    /* your texture layers */
+    background-image:
+      radial-gradient(
+        800px 500px at 15% -10%,
+        rgba(243, 201, 105, 0.35),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 600px at 90% 0%,
+        rgba(179, 38, 58, 0.14),
+        transparent 55%
+      ),
+      linear-gradient(180deg, rgba(255, 247, 237, 1), rgba(255, 247, 237, 1));
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  /* Helps ensure portals/overlays layer correctly */
+  #root {
+    min-height: 100%;
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+/* Tailwind v4: define your custom utilities explicitly */
+@layer utilities {
+  .bg-bb-cream {
+    background-color: var(--bb-cream);
+  }
+  .bg-bb-cocoa {
+    background-color: var(--bb-cocoa);
+  }
+  .bg-bb-jam {
+    background-color: var(--bb-jam);
+  }
+  .bg-bb-gold {
+    background-color: var(--bb-gold);
+  }
+
+  .text-bb-cocoa {
+    color: var(--bb-cocoa);
+  }
+  .text-bb-mute {
+    color: var(--bb-mute);
+  }
+
+  .border-bb-border {
+    border-color: var(--bb-border);
+  }
+
+  /* hover variants */
+  .hover\:bg-bb-jam:hover {
+    background-color: var(--bb-jam);
+  }
+  .hover\:bg-bb-cocoa:hover {
+    background-color: var(--bb-cocoa);
+  }
+  .hover\:bg-bb-gold:hover {
+    background-color: var(--bb-gold);
+  }
+
+  .hover\:text-white:hover {
+    color: #fff;
+  }
+  .hover\:text-bb-cocoa:hover {
+    color: var(--bb-cocoa);
+  }
+
+  /* a soft shadow utility you keep using */
+  .shadow-soft {
+    box-shadow: 0 10px 25px rgba(31, 26, 23, 0.06);
   }
 }
